@@ -1,0 +1,330 @@
+@use '@angular/material' as mat;
+
+/* ---------- Paletas ---------- */
+$primary: mat.define-palette(mat.$indigo-palette, 600);
+$accent:  mat.define-palette(mat.$deep-purple-palette, A200, A100, A400);
+$warn:    mat.define-palette(mat.$red-palette);
+
+/* ---------- Tipografia ---------- */
+$typography: mat.define-typography-config(
+  $font-family: 'Inter, Roboto, "Helvetica Neue", Arial, sans-serif',
+  $headline-5: mat.define-typography-level(24px, 32px, 600),
+  $subtitle-1: mat.define-typography-level(16px, 24px, 500),
+  $body-1:     mat.define-typography-level(14px, 20px, 400)
+);
+
+/* ---------- Light / Dark ---------- */
+$light-theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: $typography,
+  density: -1
+));
+
+$dark-theme: mat.define-dark-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: $typography,
+  density: -1
+));
+
+@include mat.all-component-themes($light-theme);
+.dark-theme { @include mat.all-component-colors($dark-theme); }
+
+/* ---------- Variáveis globais ---------- */
+:root {
+  --container: 1040px;
+  --gap: 16px;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #f7f8fa;
+  color: #111827;
+  font-family: 'Inter', Roboto, Arial, sans-serif;
+}
+
+.app-container {
+  max-width: var(--container);
+  margin: 32px auto;
+  padding: 0 var(--gap);
+}
+
+/* ================================
+   COMPONENTES E UX
+   ================================ */
+
+/* ---- Toolbar ---- */
+/* Gradiente só no tema claro */
+.mat-toolbar {
+  background: linear-gradient(90deg, #3f51b5, #5c6bc0) !important;
+  color: #fff !important;
+  border: 0;
+}
+.dark-theme .mat-toolbar {
+  background: #12151a !important;
+  border-bottom: 1px solid #2a2f38;
+}
+
+/* ---- Cards / página ---- */
+.page,
+.mat-mdc-card,
+table.mat-mdc-table {
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.page:hover,
+.mat-mdc-card:hover,
+table.mat-mdc-table:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
+.page { padding: 20px; }
+
+/* ---- Tabela ---- */
+.table { width: 100%; }
+
+th.mat-mdc-header-cell {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6e8ee;
+  font-weight: 600;
+}
+.dark-theme th.mat-mdc-header-cell {
+  background: #12151a !important;
+  border-bottom: 1px solid #2a2f38;
+  color: #e7ecf3 !important;
+}
+
+td.mat-mdc-cell { border-bottom: 1px solid #eef0f5; }
+.dark-theme td.mat-mdc-cell { border-bottom: 1px solid #2a2f38; }
+
+/* zebra consistente (sem branco no dark) */
+tr.mat-mdc-row:nth-child(odd)  { background: #fafbfe; }
+tr.mat-mdc-row:nth-child(even) { background: #f3f5fb; }
+.dark-theme tr.mat-mdc-row:nth-child(odd)  { background: #171a20 !important; }
+.dark-theme tr.mat-mdc-row:nth-child(even) { background: #1e222a !important; }
+
+/* hover suave */
+tr.mat-mdc-row { transition: background .2s ease-in-out; }
+tr.mat-mdc-row:hover { background: #eaf0ff !important; }
+.dark-theme tr.mat-mdc-row:hover { background: #262b35 !important; }
+
+/* header sticky opcional */
+/*
+.mat-mdc-header-row, .mat-mdc-header-cell {
+  position: sticky; top: 0; z-index: 2;
+}
+*/
+
+/* ---- Barra de ferramentas da lista ---- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 16px;
+}
+.spacer { flex: 1 1 auto; }
+
+/* ---- Campo de busca ---- */
+.search-field { width: 100%; }
+
+/* destaque ao focar */
+input:focus, textarea:focus {
+  outline: none;
+  border: 1px solid #7c4dff !important;
+  box-shadow: 0 0 8px rgba(124, 77, 255, .35);
+}
+
+/* ---- Paginação ---- */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.itens-field { width: 120px; }
+
+/* ---- Ações ---- */
+.action-buttons { display: flex; gap: 6px; }
+button, a[mat-button], a[mat-raised-button] { transition: all .2s ease-in-out; }
+button:hover, a[mat-button]:hover, a[mat-raised-button]:hover { transform: scale(1.04); opacity: .95; }
+
+/* ---- Tooltip (Material) ---- */
+.mat-mdc-tooltip .mdc-tooltip__surface {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* ---- Avatar com iniciais (opcional) ---- */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #7c4dff;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 8px;
+}
+.dark-theme .avatar { background: #8a63ff; }
+
+/* ================================
+   DARK THEME – refinado
+   ================================ */
+.dark-theme {
+  --bg: #0f1115;
+  --card: #1a1d23;
+  --card-2: #20242b;
+  --muted: #a9b2bf;
+  --text: #e7ecf3;
+  --row-odd: #171a20;
+  --row-even: #1e222a;
+  --border: #2a2f38;
+  --accent: #7c4dff;
+  --danger: #ff5c5c;
+
+  background-color: var(--bg);
+  color: var(--text);
+
+  .app-container { background: transparent; }
+
+  .page.mat-card,
+  .mat-mdc-card {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+  }
+
+  .mat-card-title { color: var(--text); }
+
+  /* inputs */
+  .mat-mdc-form-field,
+  .mat-mdc-text-field-wrapper {
+    --mdc-filled-text-field-container-color: var(--card-2);
+    --mdc-outlined-text-field-container-color: var(--card-2);
+    --mdc-outlined-text-field-outline-color: var(--border);
+    --mdc-outlined-text-field-outline-width: 1px;
+    --mdc-filled-text-field-input-text-color: var(--text);
+    --mdc-filled-text-field-label-text-color: var(--muted);
+    --mdc-outlined-text-field-label-text-color: var(--muted);
+    --mdc-filled-text-field-caret-color: var(--accent);
+    --mdc-outlined-text-field-caret-color: var(--accent);
+  }
+
+  input, textarea { color: var(--text) !important; }
+  ::placeholder { color: var(--muted) !important; }
+
+  /* tabela/células */
+  table, mat-table, .mat-mdc-table, .mdc-data-table {
+    background: var(--card-2) !important;
+    color: var(--text) !important;
+  }
+  td.mat-mdc-cell, td.mat-cell { color: var(--text) !important; }
+
+  /* botões/ícones */
+  mat-icon { color: var(--text); opacity: .9; }
+  .mat-mdc-raised-button.mat-accent,
+  .mat-mdc-fab, .mat-mdc-mini-fab {
+    background: var(--accent) !important; color: #fff !important;
+  }
+  .mat-mdc-stroked-button {
+    border-color: var(--border) !important; color: var(--text) !important;
+  }
+  .mat-mdc-icon-button[color="warn"],
+  .mat-mdc-unelevated-button[color="warn"] { color: var(--danger) !important; }
+
+  /* snackbar */
+  .mat-mdc-snack-bar-container {
+    --mdc-snackbar-container-color: #1e2229;
+    --mdc-snackbar-supporting-text-color: var(--text);
+  }
+}
+:host {
+  display: block;
+  padding: 16px;
+  text-align: center;
+}
+
+.mat-mdc-dialog-content {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.mat-mdc-dialog-actions {
+  justify-content: center;
+}
+/* Garante que todos os diálogos do Angular Material fiquem centralizados */
+.cdk-global-overlay-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Aparência geral do container do dialog */
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-shape: 14px; /* bordas arredondadas */
+}
+
+/* Tamanho responsivo e margens do seu dialog de confirmação */
+.center-dialog .mat-mdc-dialog-surface {
+  width: clamp(320px, 90vw, 480px);
+  margin: 16px;
+  border-radius: 12px;         /* evita colar nas bordas em telas pequenas */
+}
+
+/* Opcional: deixa os botões alinhados e com respiro */
+.mat-mdc-dialog-actions {
+  padding: 8px 16px;
+}
+.mat-mdc-dialog-content {
+  padding: 0 16px 8px;
+}
+.mat-mdc-dialog-title {
+  padding: 16px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* evita shift quando a barra aparece/desaparece */
+:root {
+  scrollbar-gutter: stable both-edges;  /* Chrome/Edge/Firefox modernos */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  overflow-y: scroll; /* mantém o espaço reservado sempre */
+}
+/* linhas estáveis */
+table { table-layout: fixed; }
+th, td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* botão de ação não “cresce” */
+.mat-mdc-icon-button { line-height: 1; }
+
+/* (opcional) desliga o ripple do botão para zero efeito de expansão */
+.no-ripple .mat-mdc-button-persistent-ripple,
+.no-ripple .mat-mdc-focus-indicator { display: none !important; }
+/* 1) Zera a margem padrão do body */
+html, body { height: 100%; }
+body { margin: 0; }
+
+/* 2) Mantém a barra de rolagem estável, mas só no lado da rolagem (direita) */
+:root { scrollbar-gutter: stable; }  /* troque se estiver 'both-edges' */
+
+/* (opcional) garante que a toolbar “sangre” até as bordas */
+mat-toolbar {
+  width: 100%;
+  border-radius: 0;         /* sem cantos arredondados que mostrem o fundo */
+  box-sizing: border-box;
+  /* Se ainda ver alguma borda em telas específicas, use a técnica full-bleed: */
+  /* margin-left: calc(50% - 50vw);
+     margin-right: calc(50% - 50vw); */
+}

@@ -1,0 +1,88 @@
+{
+  "contacts": [
+    {
+      "name": "Lucca Barbosa",
+      "email": "lucca.barbosa@email.com",
+      "phone": "11988887777",
+      "company": "Tech Solutions",
+      "id": "1"
+    },
+    {
+      "id": "3",
+      "name": "Maria Oliveira",
+      "email": "maria.oliveira@email.com",
+      "phone": "21966665555",
+      "company": "InovaTI"
+    },
+    {
+      "id": "4",
+      "name": "Pedro Santos",
+      "email": "pedro.santos@email.com",
+      "phone": "31955554444",
+      "company": "GlobalTech"
+    },
+    {
+      "name": "Felipe Lima",
+      "email": "felipe.lima@email.com",
+      "phone": "51933332222",
+      "company": "CodeWorks",
+      "id": "6"
+    },
+    {
+      "id": "fe03",
+      "name": "silvana",
+      "email": "silvana@email.com",
+      "phone": "6565565666",
+      "company": "clickbanck"
+    },
+    {
+      "id": "60cf",
+      "name": "Mirella Rodrigues",
+      "email": "mirellarodrigues@email.com",
+      "phone": "666666666666",
+      "company": "Phoenix"
+    },
+    {
+      "name": "mariana",
+      "email": "mariana@email.com",
+      "phone": "4343434343",
+      "company": "Casa de brinquedos",
+      "id": "d375"
+    },
+    {
+      "name": "Jose",
+      "email": "jose@email.com",
+      "phone": "43434343434",
+      "company": "Itau",
+      "id": "eda1"
+    },
+    {
+      "name": "Cemilia Araujo ",
+      "email": "naotem@email.com",
+      "phone": "43434343434",
+      "company": "Santander",
+      "id": "9339"
+    },
+    {
+      "name": "Alberto",
+      "email": "alberto@email.com",
+      "phone": "43434343434",
+      "company": "bmg",
+      "id": "84e1"
+    },
+    {
+      "name": "Yuri Alberto ",
+      "email": "Yuri@email.com",
+      "phone": "32323232323",
+      "company": "Corinthians",
+      "id": "5a9a"
+    },
+    {
+      "id": "869c",
+      "name": "Menphis Depay",
+      "email": "menphis@email.com",
+      "phone": "32323232323",
+      "company": "Corinthians"
+    }
+  ]
+}
